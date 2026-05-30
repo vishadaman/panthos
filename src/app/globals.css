@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #050505;
+  --color-surface: #0a0a0a;
+  --color-surface-raised: #111111;
+  --color-foreground: #fafafa;
+  --color-muted: #888888;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-brand: #3b82f6;
+  --color-brand-muted: rgba(59, 130, 246, 0.15);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-inter-tight);
+  --font-mono: var(--font-geist-mono);
+}
+
+@layer base {
+  * {
+    @apply border-[color:var(--color-border)];
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-inter), system-ui, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    background: rgba(59, 130, 246, 0.3);
+    color: #ffffff;
+  }
+}
+
+@utility font-heading {
+  font-family: var(--font-inter-tight), var(--font-inter), system-ui, sans-serif;
+}
+
+@utility font-mono-label {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+.grid-docs {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.panel {
+  @apply rounded-lg border border-[color:var(--color-border)] bg-[#0a0a0a];
+}
+
+.code-block {
+  @apply rounded-md border border-[color:var(--color-border)] bg-[#050505] px-3 py-2 font-mono-label text-xs text-[#888888];
+}
+
+/* Brand narrative: problem (warm) → solution (cool) */
+.gradient-problem {
+  background: radial-gradient(
+    ellipse at 0% 50%,
+    rgba(251, 146, 60, 0.1) 0%,
+    transparent 55%
+  );
+}
+
+.gradient-solution {
+  background: radial-gradient(
+    ellipse at 100% 50%,
+    rgba(59, 130, 246, 0.12) 0%,
+    transparent 55%
+  );
+}
